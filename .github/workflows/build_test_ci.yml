@@ -121,6 +121,8 @@ jobs:
           - flavor: src
         include:
           - flavor: ${{ github.event.pull_request.number && 'quick' || 'all' }}
+    # Cap the callee's cache access: pull_request_target runs code from forks.
+    cache-mode: read
     uses: ./.github/workflows/e2e-test.yaml
     secrets: inherit
     with:
